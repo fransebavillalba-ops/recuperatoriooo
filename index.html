@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tótem de Autogestión Médica</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Tótem de Autogestión Médica</h1>
+      <p>Turnos, llegada de pacientes y panel de secretaría</p>
+    </header>
+
+    <!-- PANTALLA 1: INICIO -->
+    <section class="screen active" id="screen-inicio">
+      <div>
+        <div class="screen-title">Pantalla inicial</div>
+        <div class="screen-subtitle">
+          Seleccione la opción que desea realizar.
+        </div>
+
+        <div class="buttons-column">
+          <button class="btn btn-primario" onclick="irAFormulario('nuevo')">
+            Sacar turno
+          </button>
+
+          <button class="btn btn-primario" onclick="irAFormulario('llegada')">
+            Confirmar llegada
+          </button>
+
+          <button class="btn btn-secundario" onclick="mostrarPantalla('screen-secretaria')">
+            Panel de secretaría
+          </button>
+        </div>
+      </div>
+
+      <div class="hint">
+        Demo de interfaz. No reemplaza un sistema clínico real.
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: FORMULARIO BÁSICO -->
+    <section class="screen" id="screen-formulario">
+      <div>
+        <div class="screen-title">Formulario básico</div>
+        <div class="screen-subtitle" id="form-subtitle">
+          Complete los datos para registrar la solicitud.
+        </div>
+
+        <form id="form-turno">
+          <div class="field">
+            <label for="dni">DNI del paciente</label>
+            <input id="dni" type="text" required maxlength="12" />
+          </div>
+
+          <div class="field">
+            <label for="nombre">Nombre y Apellido</label>
+            <input id="nombre" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="motivo">Motivo / Servicio</label>
+            <select id="motivo" required>
+              <option value="">Seleccione una opción</option>
+              <option>Consulta clínica general</option>
+              <option>Control de estudios</option>
+              <option>Guardia / Emergencias</option>
+              <option>Turno administrativo / caja</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad" required>
+              <option value="normal">Atención normal</option>
+              <option value="preferencial">Paciente preferencial</option>
+              <option value="urgente">Atención urgente</option>
+            </select>
+          </div>
+        </form>
+      </div>
+
+      <div class="screen-footer">
+        <button class="btn btn-secundario" onclick="mostrarPantalla('screen-inicio')">
+          Volver
+        </button>
+        <button class="btn btn-primario" onclick="enviarFormulario()">
+          Generar turno
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: GENERACIÓN DE TURNO -->
+    <section class="screen" id="screen-turno">
+      <div>
+        <div class="screen-title">Turno generado</div>
+        <div class="screen-subtitle">
+          Presente este número en las pantallas o espere a ser llamado.
+        </div>
+
+        <div class="card-turno">
+          <h2 id="turno-numero">T-000</h2>
+          <p id="turno-nombre"></p>
+          <p id="turno-motivo"></p>
+          <p>
+            Prioridad:
+            <span id="turno-prioridad-pill" class="pill pill-normal">
+              Normal
+            </span>
+          </p>
+          <p id="turno-contexto"></p>
+        </div>
+      </div>
+
+      <div class="screen-footer">
+        <button class="btn btn-secundario" onclick="mostrarPantalla('screen-inicio')">
+          Volver al inicio
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: PANEL DE SECRETARÍA -->
+    <section class="screen" id="screen-secretaria">
+      <div>
+        <div class="screen-title">Panel de secretaría</div>
+        <div class="screen-subtitle">
+          Lista dinámica de pacientes ordenada por prioridad.
+        </div>
+
+        <div class="buttons-row">
+          <button class="btn btn-secundario btn-pequeño" onclick="ordenarTurnos()">
+            Ordenar por prioridad
+          </button>
+          <button class="btn btn-secundario btn-pequeño" onclick="simularTurnos()">
+            Cargar ejemplos
+          </button>
+        </div>
+
+        <div class="lista-turnos" id="lista-turnos">
+          <div class="empty">
+            No hay turnos cargados. Genere un turno desde la pantalla
+            principal o cargue ejemplos.
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-footer">
+        <button class="btn btn-secundario" onclick="mostrarPantalla('screen-inicio')">
+          Volver al inicio
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
